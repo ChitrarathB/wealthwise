@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>WealthWise — AI Financial Advisor</title>
+	<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+	<div class="progress"><div id="progressBar" class="bar" style="width: 0%"></div></div>
+	
+	<div class="app">
+		<header class="header">
+			<div class="brand">
+				<div class="logo">W</div>
+				<div class="brand-text">
+					<h1>WealthWise</h1>
+					<span>Your AI Financial Advisor</span>
+				</div>
+			</div>
+			<div class="header-status" style="display: flex; gap: 12px; align-items: center;">
+				<button id="demoBtn" class="demo-btn" style="display: none;">⚡ Load Demo Data</button>
+				<div id="top_profile_name" class="status-pill">Guest</div>
+				<div class="status-pill" id="status_badge">Initializing...</div>
+			</div>
+		</header>
+		<div class="top-panel">
+			<!-- Moved sidebar content to a top panel for quick access -->
+			<div class="top-panel-inner">
+				<div class="sidebar-section">
+					<h3>Key Metrics</h3>
+					<div class="metric-cards">
+						<div class="metric-card">
+							<div class="metric-icon">💰</div>
+							<div class="metric-info">
+								<div class="metric-label">Net Monthly</div>
+								<div class="metric-value" id="metric_net_monthly">—</div>
+							</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-icon">📊</div>
+							<div class="metric-info">
+								<div class="metric-label">Savings Rate</div>
+								<div class="metric-value" id="metric_savings_rate">—</div>
+							</div>
+						</div>
+						<div class="metric-card">
+							<div class="metric-icon">⚖️</div>
+							<div class="metric-info">
+								<div class="metric-label">Risk Profile</div>
+								<div class="metric-value" id="metric_risk">—</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="sidebar-section">
+					<h3>Your Profile</h3>
+					<form id="categorizerForm" class="profile-form">
+					<label>Full Name
+						<input id="input_name" type="text" placeholder="Sarah Chen" />
+					</label>
+					<label>Age
+						<input id="input_age" type="number" min="0" />
+					</label>
+					<label>Marital Status
+						<select id="input_marital_status">
+							<option>Married</option>
+							<option>Single</option>
+							<option>Widowed</option>
+						</select>
+					</label>
+					<label>Gender
+						<select id="input_gender">
+							<option>Male</option>
+							<option>Female</option>
+							<option>Other</option>
+						</select>
+					</label>
+					<label>Active Income (monthly)
+						<input id="input_active_income" type="number" min="0" />
+					</label>
+					<label>Residential Property Value
+						<input id="input_property_value" type="number" min="0" />
+					</label>
+					<label>Residential Property ROI (%)
+						<input id="input_property_roi" type="number" step="0.01" />
+					</label>
+					<label>Mortgage Value
+						<input id="input_mortgage_value" type="number" min="0" />
+					</label>
+					<label>Total Networth
+						<input id="input_total_networth" type="number" />
+					</label>
+					<label>Net Cashflow
+						<input id="input_net_cashflow" type="number" />
+					</label>
+					<label>Dependents (children count)
+						<input id="input_dependents_count" type="number" min="0" />
+					</label>
+					<div style="margin-top:8px; display:flex; gap:8px;">
+						<button type="button" id="public_send_to_categorizer" class="btn-primary">Send to Categorizer</button>
+						<button type="button" id="public_fill_demo" class="btn-secondary">Fill Demo</button>
+					</div>
+					<div id="public_categorizer_result" style="margin-top:8px; display:none; background:#fff; color:#111; padding:8px; border-radius:6px;"></div>
+					</form>
+				</div>
+			</div>
+		</div>
+
+		<div class="dashboard">
+			<aside class="sidebar">
+				<!-- Chat UI moved into sidebar (reduced dimensions) -->
+				<div class="chat-container compact">
+					<div class="chat-header">
+						<h2>Voice Assistant</h2>
+						<div class="chat-status">
+							<span id="recIndicator" class="status-indicator">Ready</span>
+						</div>
+					</div>
+					<div class="messages-container">
+						<div id="messages" class="messages"></div>
+					</div>
+					<div class="input-area">
+						<div class="voice-controls">
+							<button id="recordBtn" class="voice-btn" disabled>🎤 Hold to Talk</button>
+						</div>
+						<div class="text-input-area">
+							<input id="textInput" placeholder="Or type your answer here..." disabled />
+							<button id="sendBtn" class="send-btn" disabled>Send</button>
+						</div>
+					</div>
+				</div>
+			</aside>
+
+			<main class="main-content">
+				<div class="tabs-container">
+					<div class="tabs-header">
+						<button class="tab-btn active" data-tab="chat">💬 Chat</button>
+						<button class="tab-btn" data-tab="analysis">📊 Analysis</button>
+						<button class="tab-btn" data-tab="scenarios">🎯 Scenarios</button>
+					</div>
+					
+					<div class="tabs-content">
+						<!-- Chat Tab -->
+						<div id="chat-tab" class="tab-content active">
+							<div class="chat-container">
+								<div class="chat-header">
+									<h2>Voice Assistant</h2>
+									<div class="chat-status">
+										<span id="recIndicator" class="status-indicator">Ready</span>
+									</div>
+								</div>
+								
+								<div class="messages-container">
+									<div id="messages" class="messages"></div>
+								</div>
+								
+								<div class="input-area">
+									<div class="voice-controls">
+										<button id="recordBtn" class="voice-btn" disabled>🎤 Hold to Talk</button>
+									</div>
+									<div class="text-input-area">
+										<input id="textInput" placeholder="Or type your answer here..." disabled />
+										<button id="sendBtn" class="send-btn" disabled>Send</button>
+									</div>
+								</div>
+							</div>
+						</div>
+						
+						<!-- Analysis Tab -->
+						<div id="analysis-tab" class="tab-content">
+							<div class="analysis-container">
+								<div class="analysis-header">
+									<h2>📊 Financial Projections</h2>
+									<p>See how your wealth grows over time based on your profile</p>
+								</div>
+								
+								<div id="analysis-content">
+									<p style="text-align: center; color: #64748b; padding: 40px;">
+										Complete your profile to see personalized financial projections
+									</p>
+								</div>
+							</div>
+						</div>
+						
+						<!-- Scenarios Tab -->
+						<div id="scenarios-tab" class="tab-content">
+							<div class="scenarios-container">
+								<div class="scenarios-header">
+									<h3>🎯 What-If Scenarios</h3>
+									<p>Explore different financial futures</p>
+								</div>
+								<div id="scenarios-content">
+									<p style="text-align: center; color: #64748b; padding: 40px;">
+										Complete your profile to see scenario analysis
+									</p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<div id="toasts" class="toasts"></div>
+
+	<!-- Edit Modal -->
+	<div id="editModal" class="modal" aria-hidden="true">
+		<div class="modal-backdrop"></div>
+		<div class="modal-card" role="dialog" aria-modal="true">
+			<div class="modal-header">
+				<h3 id="editTitle">Edit Field</h3>
+				<button id="editClose" class="icon-btn" aria-label="Close">✕</button>
+			</div>
+			<div class="modal-body">
+				<input id="editInput" />
+				<small id="editHint" class="hint"></small>
+			</div>
+			<div class="modal-footer">
+				<button id="editCancel" class="btn-secondary">Cancel</button>
+				<button id="editSave" class="btn-primary">Save</button>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+	<script src="/app.js"></script>
+</body>
+</html>
